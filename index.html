@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Elmissaoui Chaima</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <img src="PHOTO.png" alt="Elmissaoui Chaima" id="photo-profil">
+    <h1>Elmissaoui Chaima</h1>
+    <h2>Étudiante en 2ème Année Informatique</h2>
+    <div class="contacts">
+      <a href="mailto:c.elmissaoui2873@uca.ac.ma">
+        <i class="fas fa-envelope"></i> c.elmissaoui2873@uca.ac.ma
+      </a>
+      <a href="https://github.com/chaimae-ms" target="_blank">
+        <i class="fab fa-github"></i> chaimae-ms
+      </a>
+    </div>
+    <nav>
+      <a href="#apropos">À propos</a>
+      <a href="#competences">Compétences</a>
+      <a href="#formation">Formation</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- A PROPOS -->
+  <section id="apropos">
+    <h2>À propos</h2>
+    <p>Je suis Elmissaoui Chaima, étudiante en 2ème année de Licence en Informatique à l'Université Cadi Ayyad de Marrakech. Je suis passionnée par le développement web et j'aime apprendre de nouvelles technologies. Durant ma formation, j'ai travaillé sur plusieurs projets en JavaScript, HTML, CSS, jQuery et ReactJS. Mon objectif est de devenir développeuse web et de contribuer à des projets innovants.</p>
+  </section>
+
+  <!-- COMPETENCES -->
+  <section id="competences">
+    <h2>Compétences</h2>
+    <div class="competences-container">
+      <div class="competence">
+        <span>HTML/CSS</span>
+        <div class="barre"><div class="progression" data-width="85%"></div></div>
+      </div>
+      <div class="competence">
+        <span>JavaScript</span>
+        <div class="barre"><div class="progression" data-width="75%"></div></div>
+      </div>
+      <div class="competence">
+        <span>jQuery</span>
+        <div class="barre"><div class="progression" data-width="65%"></div></div>
+      </div>
+      <div class="competence">
+        <span>ReactJS</span>
+        <div class="barre"><div class="progression" data-width="55%"></div></div>
+      </div>
+      <div class="competence">
+        <span>Git/GitHub</span>
+        <div class="barre"><div class="progression" data-width="70%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION -->
+  <section id="formation">
+    <h2>Formation</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">En cours</div>
+        <div class="timeline-content">
+          <h3>Licence 2ème Année - Informatique</h3>
+          <p>Université Cadi Ayyad - Marrakech</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2024</div>
+        <div class="timeline-content">
+          <h3>Licence 1ère Année - MIP</h3>
+          <p>Université Cadi Ayyad - Marrakech</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2023</div>
+        <div class="timeline-content">
+          <h3>Baccalauréat Sciences Mathématiques A</h3>
+          <p>Marrakech</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <h2>Projets</h2>
+    <div id="projets-container"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div id="contact-container"></div>
+  </section>
+
+  <script src="script.js"></script>
+
+  <script type="text/babel">
+
+    // Composant ProjectCard
+    function ProjectCard({ titre, description, technologies, lien }) {
+      return (
+        <div className="project-card">
+          <h3>{titre}</h3>
+          <p>{description}</p>
+          <div className="technologies">
+            {technologies.map((tech, index) => (
+              <span key={index} className="tech-tag">{tech}</span>
+            ))}
+          </div>
+          <a href={lien} target="_blank" className="btn-projet">Voir le projet</a>
+        </div>
+      );
+    }
+
+    // Composant ContactForm
+    function ContactForm() {
+      return (
+        <form id="formulaire-contact">
+          <input type="text" id="nom-contact" placeholder="Votre nom" />
+          <input type="email" id="email-contact" placeholder="Votre email" />
+          <textarea id="message-contact" placeholder="Votre message"></textarea>
+          <button type="submit">Envoyer</button>
+        </form>
+      );
+    }
+
+    // Composant App
+    function App() {
+      const projets = [
+        {
+          titre: "TP JavaScript - Types et Conversions",
+          description: "Exercices sur les types, opérateurs et conversions en JavaScript.",
+          technologies: ["JavaScript", "Node.js"],
+          lien: "https://github.com/chaimae-ms"
+        },
+        {
+          titre: "TP DOM - Manipulation du DOM",
+          description: "Manipulation du DOM avec JavaScript et jQuery.",
+          technologies: ["HTML", "CSS", "JavaScript", "jQuery"],
+          lien: "https://github.com/chaimae-ms"
+        },
+        {
+          titre: "CV Personnel Interactif",
+          description: "CV personnel en ligne avec HTML, CSS, jQuery et ReactJS.",
+          technologies: ["HTML", "CSS", "jQuery", "ReactJS"],
+          lien: "https://chaimae-ms.github.io"
+        }
+      ];
+
+      return (
+        <div className="projets-grid">
+          {projets.map((projet, index) => (
+            <ProjectCard key={index} {...projet} />
+          ))}
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('projets-container'));
+    ReactDOM.render(<ContactForm />, document.getElementById('contact-container'));
+
+  </script>
+
+</body>
+</html>
